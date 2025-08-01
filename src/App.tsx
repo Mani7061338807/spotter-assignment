@@ -1,7 +1,7 @@
 // src/App.tsx
-import React, { useState, useEffect } from "react";
-import FlightSearchForm from "./components/FlightSearchForm";
-import FlightResults from "./components/FlightResults";
+import React, { useEffect } from "react";
+// import FlightSearchForm from "./components/FlightSearchForm";
+// import FlightResults from "./components/FlightResults";
 import Header from "./components/Header";
 import Footer from "./components/Footer";
 const GoogleFlightsClone = React.lazy(() =>
@@ -9,24 +9,24 @@ const GoogleFlightsClone = React.lazy(() =>
     default: module.GoogleFlightsClone,
   }))
 );
-import type { FlightItinerary, SearchParams } from "./types/flight";
+// import type { FlightItinerary, SearchParams } from "./types/flight";
 
 const App: React.FC = () => {
-  const [flights, setFlights] = useState<FlightItinerary[]>([]);
-  const [loading, setLoading] = useState<boolean>(false);
-  const [searchParams, setSearchParams] = useState<SearchParams>({
-    origin: "DEL",
-    destination: "BLR",
-    departureDate: "2023-12-15",
-    returnDate: "2023-12-20",
-    adults: 1,
-    children: 0,
-    infants: 0,
-    cabinClass: "economy",
-  });
+  // const [flights, setFlights] = useState<FlightItinerary[]>([]);
+  // const [loading, setLoading] = useState<boolean>(false);
+  // const [searchParams, setSearchParams] = useState<SearchParams>({
+  // origin: "DEL",
+  // destination: "BLR",
+  // departureDate: "2023-12-15",
+  // returnDate: "2023-12-20",
+  // adults: 1,
+  // children: 0,
+  // infants: 0,
+  // cabinClass: "economy",
+  // });
 
   const searchFlights = async () => {
-    setLoading(true);
+    // setLoading(true);
     try {
       const response = await fetch(
         "https://sky-scrapper.p.rapidapi.com/api/v1/flights/searchFlights",
@@ -44,14 +44,13 @@ const App: React.FC = () => {
       }
 
       const data = await response.json();
-      // Adjust based on actual API response structure
-      // Assuming the structure is { data: { itineraries: FlightItinerary[] } }
-      setFlights(data.data?.itineraries || []);
+      console.log("Fetched flights data:", data);
+      // setFlights(data.data?.itineraries || []);
     } catch (error) {
       console.error("Error fetching flights:", error);
       // Optionally set an error state to display to the user
     } finally {
-      setLoading(false);
+      // setLoading(false);
     }
   };
 
